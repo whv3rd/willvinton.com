@@ -454,14 +454,14 @@ a.mini:hover{border-color:var(--accent)}
 .contact .glow{--a:.18;width:1200px;height:760px;left:50%;top:50%;transform:translate(-50%,-50%)}
 .contact h2{font-size:clamp(2.6rem,8vw,6rem);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:18px auto 0;max-width:13ch}
 .contact .lede{color:var(--muted);margin:24px auto 0;max-width:38rem;font-size:1.1rem}
-.cform{max-width:40rem;margin:40px auto 0;padding:clamp(20px,3vw,30px);border-radius:24px;background:var(--surface);border:1px solid var(--line);text-align:left}
-.cform-fields{display:grid;gap:16px}
+.cform{max-width:34rem;margin:32px auto 0;padding:clamp(16px,2.5vw,22px);border-radius:20px;background:var(--surface);border:1px solid var(--line);text-align:left}
+.cform-fields{display:grid;gap:12px}
 .cform-fields[hidden],.cform-sent[hidden],.cform-note[hidden],.cform-err[hidden]{display:none}
-.cform-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.cform-field{display:grid;gap:6px;min-width:0}
-.cform-field label{font-weight:600;font-size:.92rem}
-.cform input,.cform textarea{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.cform textarea{min-height:130px;resize:vertical}
+.cform-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cform-field{display:grid;gap:4px;min-width:0}
+.cform-field label{font-weight:600;font-size:.85rem}
+.cform input,.cform textarea{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.cform textarea{min-height:92px;resize:vertical}
 .cform input:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
 .cform [aria-invalid="true"]{border-color:var(--next)}
 .cform-err{color:var(--next);font-size:.85rem;font-weight:600}
@@ -469,11 +469,14 @@ a.mini:hover{border-color:var(--accent)}
 .cform-status{color:var(--muted);font-size:.9rem;margin-right:auto}
 .cform button[aria-busy="true"]{opacity:.7;cursor:progress}
 .cform-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.cform-note,.cform-sent{padding:14px 16px;border-radius:14px;font-size:.95rem}
+.cform-note{padding:12px 14px;border-radius:12px;font-size:.9rem}
 .cform-note{border:1px solid var(--next)}
-.cform-sent{border:1px solid color-mix(in srgb,var(--live) 50%,transparent);background:color-mix(in srgb,var(--live) 10%,transparent)}
+.cform-sent{padding:12px 8px;text-align:center;font-size:.95rem;color:var(--muted)}
+.cform-sent h3{margin:0 0 4px;font-size:1.15rem;line-height:1.2;color:var(--ink)}
+.cform-sent:focus{outline:none}
+.tick{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:color-mix(in srgb,var(--live) 16%,transparent);color:var(--live)}.tick svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media (prefers-reduced-motion:no-preference){.tick{animation:tick-pop .35s ease-out}.tick path{stroke-dasharray:24;stroke-dashoffset:24;animation:tick-draw .35s .2s ease-out forwards}@keyframes tick-pop{from{transform:scale(.6);opacity:0}}@keyframes tick-draw{to{stroke-dashoffset:0}}}
 .cform-note a{color:var(--accent)}
-@media (max-width:560px){.cform-row{grid-template-columns:1fr}}
+@media (max-width:340px){.cform-row{grid-template-columns:1fr}}
 .socials{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
 .socials .btn{background:var(--surface)}
 .socials .btn .icon{width:18px;height:18px}
@@ -1031,12 +1034,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
             <div class="cform-field"><label for="c-last">Last name</label><input id="c-last" name="last_name" autocomplete="family-name" data-required="Add your last name." aria-describedby="c-last-err"><p class="cform-err" id="c-last-err" data-error-for="last_name" hidden></p></div>
           </div>
           <div class="cform-field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" data-required="Add your email address." aria-describedby="c-email-err"><p class="cform-err" id="c-email-err" data-error-for="email" hidden></p></div>
-          <div class="cform-field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="5" data-required="Add a line or two about what you need." aria-describedby="c-message-err"></textarea><p class="cform-err" id="c-message-err" data-error-for="message" hidden></p></div>
+          <div class="cform-field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="3" data-required="Add a line or two about what you need." aria-describedby="c-message-err"></textarea><p class="cform-err" id="c-message-err" data-error-for="message" hidden></p></div>
           <div class="cform-hp" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off" data-honeypot></label></div>
           <div class="cform-foot"><p class="cform-status" role="status" data-status></p><button class="btn primary" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
           <div class="cform-note" role="alert" tabindex="-1" data-failed hidden><p><b>That didn't send.</b> Please try again in a moment, or message me on <a href="https://www.linkedin.com/in/will-vinton" target="_blank" rel="noopener">LinkedIn</a>.</p></div>
         </div>
-        <div class="cform-sent" tabindex="-1" data-sent hidden><p><b>Thanks, message received.</b> I'll reply within two business days.</p></div>
+        <div class="cform-sent" tabindex="-1" data-sent hidden><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Submitted</h3><p>Thanks for getting in touch. I'll reach out within two business days.</p></div>
       </form>
       <div class="socials">
         <a class="btn" href="/fractional/" data-track="cta_click" data-track-cta-location="contact"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Fractional leadership</a>
