@@ -42,6 +42,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-W64VTKTX');</script>
 <!-- End Google Tag Manager -->
 <script src="/analytics.js" defer></script>
+<script src="/contact-form.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.willvinton.com/#website","url":"https://www.willvinton.com/","name":"Will Vinton","description":"Will Vinton's personal site: ecommerce, digital product and technology leadership, and what he's building now.","inLanguage":"en-US","publisher":{"@id":"https://www.willvinton.com/#person"}},{"@type":"ProfilePage","@id":"https://www.willvinton.com/#webpage","url":"https://www.willvinton.com/","name":"Will Vinton · Ecommerce, Digital Product and Technology Leader","inLanguage":"en-US","isPartOf":{"@id":"https://www.willvinton.com/#website"},"about":{"@id":"https://www.willvinton.com/#person"},"mainEntity":{"@id":"https://www.willvinton.com/#person"},"primaryImageOfPage":{"@id":"https://www.willvinton.com/#headshot"}},{"@type":"Person","@id":"https://www.willvinton.com/#person","name":"Will Vinton","givenName":"Will","familyName":"Vinton","url":"https://www.willvinton.com/","image":{"@type":"ImageObject","@id":"https://www.willvinton.com/#headshot","url":"https://www.willvinton.com/headshot.jpg","contentUrl":"https://www.willvinton.com/headshot.jpg","width":720,"height":720,"caption":"Will Vinton"},"jobTitle":"Ecommerce, digital product and technology leader","description":"Will Vinton builds and runs online businesses, from a self-funded startup to hundreds of millions a year in digital revenue, with more than $1.5B in revenue growth delivered across brands.","address":{"@type":"PostalAddress","addressLocality":"Wilmington","addressRegion":"DE","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University"},"knowsAbout":["Fractional executive leadership","Ecommerce","Digital product management","Shopify Plus","Adobe Commerce","Salesforce Commerce Cloud","Replatforming","Klaviyo","Model Context Protocol (MCP)","AI operations","Digital marketing"],"sameAs":["https://www.linkedin.com/in/will-vinton","https://github.com/whv3rd","https://www.willvinton.com/springspot/authors/will-vinton/"],"makesOffer":{"@type":"Offer","url":"https://www.willvinton.com/fractional/","itemOffered":{"@type":"Service","@id":"https://www.willvinton.com/fractional/#service","name":"Fractional Chief Digital Officer and VP of Ecommerce","url":"https://www.willvinton.com/fractional/"}}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,10 +454,26 @@ a.mini:hover{border-color:var(--accent)}
 .contact .glow{--a:.18;width:1200px;height:760px;left:50%;top:50%;transform:translate(-50%,-50%)}
 .contact h2{font-size:clamp(2.6rem,8vw,6rem);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:18px auto 0;max-width:13ch}
 .contact .lede{color:var(--muted);margin:24px auto 0;max-width:38rem;font-size:1.1rem}
-.email{display:inline-flex;align-items:center;gap:6px;margin-top:40px;padding:6px;border-radius:999px;background:var(--ink);max-width:100%}
-.email a{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;color:var(--on-ink);text-decoration:none;font:500 clamp(.9rem,2.2vw,1.1rem)/1.2 var(--mono);overflow-wrap:anywhere;min-width:0}
-.email a .icon{width:20px;height:20px}
-.email button{border:0;border-radius:999px;padding:12px 16px;background:color-mix(in srgb,var(--on-ink) 12%,transparent);color:var(--on-ink);font:600 .85rem/1 var(--body);cursor:pointer;flex:none}
+.cform{max-width:40rem;margin:40px auto 0;padding:clamp(20px,3vw,30px);border-radius:24px;background:var(--surface);border:1px solid var(--line);text-align:left}
+.cform-fields{display:grid;gap:16px}
+.cform-fields[hidden],.cform-sent[hidden],.cform-note[hidden],.cform-err[hidden]{display:none}
+.cform-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cform-field{display:grid;gap:6px;min-width:0}
+.cform-field label{font-weight:600;font-size:.92rem}
+.cform input,.cform textarea{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cform textarea{min-height:130px;resize:vertical}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.cform [aria-invalid="true"]{border-color:var(--next)}
+.cform-err{color:var(--next);font-size:.85rem;font-weight:600}
+.cform-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end}
+.cform-status{color:var(--muted);font-size:.9rem;margin-right:auto}
+.cform button[aria-busy="true"]{opacity:.7;cursor:progress}
+.cform-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform-note,.cform-sent{padding:14px 16px;border-radius:14px;font-size:.95rem}
+.cform-note{border:1px solid var(--next)}
+.cform-sent{border:1px solid color-mix(in srgb,var(--live) 50%,transparent);background:color-mix(in srgb,var(--live) 10%,transparent)}
+.cform-note a{color:var(--accent)}
+@media (max-width:560px){.cform-row{grid-template-columns:1fr}}
 .socials{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
 .socials .btn{background:var(--surface)}
 .socials .btn .icon{width:18px;height:18px}
@@ -1006,11 +1023,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap rel">
       <p class="label">07 · Contact</p>
       <h2 id="contact-h">Have a product to launch or a team to build?</h2>
-      <p class="lede">I work with founders and leadership teams on ecommerce strategy, replatforms and digital operations, as an advisor or as a <a href="/fractional/">fractional chief digital officer or VP of ecommerce</a>. Email is the fastest way to reach me.</p>
-      <div class="email">
-        <a href="mailto:wvinton.ecom@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span id="email">wvinton.ecom@gmail.com</span></a>
-        <button id="copyEmail" type="button">Copy</button>
-      </div>
+      <p class="lede">I work with founders and leadership teams on ecommerce strategy, replatforms and digital operations, as an advisor or as a <a href="/fractional/">fractional chief digital officer or VP of ecommerce</a>. Send a note and I'll reply within two business days.</p>
+      <form class="cform" novalidate data-contact-form data-site="willvinton.com" data-track-form="home_contact" data-track-form-name="willvinton.com contact" data-lead-source="home_contact">
+        <div class="cform-fields" data-fields>
+          <div class="cform-row">
+            <div class="cform-field"><label for="c-first">First name</label><input id="c-first" name="first_name" autocomplete="given-name" data-required="Add your first name." aria-describedby="c-first-err"><p class="cform-err" id="c-first-err" data-error-for="first_name" hidden></p></div>
+            <div class="cform-field"><label for="c-last">Last name</label><input id="c-last" name="last_name" autocomplete="family-name" data-required="Add your last name." aria-describedby="c-last-err"><p class="cform-err" id="c-last-err" data-error-for="last_name" hidden></p></div>
+          </div>
+          <div class="cform-field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" data-required="Add your email address." aria-describedby="c-email-err"><p class="cform-err" id="c-email-err" data-error-for="email" hidden></p></div>
+          <div class="cform-field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="5" data-required="Add a line or two about what you need." aria-describedby="c-message-err"></textarea><p class="cform-err" id="c-message-err" data-error-for="message" hidden></p></div>
+          <div class="cform-hp" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off" data-honeypot></label></div>
+          <div class="cform-foot"><p class="cform-status" role="status" data-status></p><button class="btn primary" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <div class="cform-note" role="alert" tabindex="-1" data-failed hidden><p><b>That didn't send.</b> Please try again in a moment, or message me on <a href="https://www.linkedin.com/in/will-vinton" target="_blank" rel="noopener">LinkedIn</a>.</p></div>
+        </div>
+        <div class="cform-sent" tabindex="-1" data-sent hidden><p><b>Thanks, message received.</b> I'll reply within two business days.</p></div>
+      </form>
       <div class="socials">
         <a class="btn" href="/fractional/" data-track="cta_click" data-track-cta-location="contact"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Fractional leadership</a>
         <a class="btn" href="https://www.linkedin.com/in/will-vinton" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
@@ -1037,14 +1064,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     } else about.classList.add('in');
   }
 
-  var b=document.getElementById('copyEmail');
-  b.addEventListener('click',function(){
-    var t=document.getElementById('email').textContent;
-    function report(how){if(window.wvTrack)wvTrack('copy_to_clipboard',{content_type:'email',ui_action:how,ui_location:'contact'})}
-    function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600);report('copied')}
-    function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';report('selected')}
-    try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
-  });
 })();
 </script>
 

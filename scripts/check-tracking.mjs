@@ -92,7 +92,11 @@ const context = await browser.newContext({ viewport: { width: 1280, height: 900 
 await context.addInitScript(RECORDER);
 await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
 // Klaviyo: accept the subscription without sending anything.
-await context.route('https://a.klaviyo.com/**', (r) => r.fulfill({ status: 202, body: '' }));
+const klaviyoEvents = []; // bodies sent to Klaviyo's client events endpoint (contact forms)
+await context.route('https://a.klaviyo.com/**', (r) => {
+  if (r.request().url().includes('/client/events')) klaviyoEvents.push(r.request().postDataJSON());
+  return r.fulfill({ status: 202, body: '' });
+});
 await context.route('https://static.klaviyo.com/**', (r) =>
   r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }),
 );
@@ -118,8 +122,6 @@ await page.click('a.site[href="/springspot/"]');
 await page.click('a.fam.ai');
 await page.click('.socials a[href*="linkedin"]');
 await page.click('.socials a[href*="github"]');
-await page.click('a[href^="mailto:"]');
-await page.click('#copyEmail');
 await page.waitForTimeout(200);
 await scrollThrough(page, null);
 // A fast scroll can pass a small card before it's half on screen; stop on one to be sure.
@@ -148,8 +150,6 @@ expectEvent(ev, 'project_click', { project_name: 'Springspot AI', project_status
 expectEvent(ev, 'click', { outbound: true, link_domain: 'linkedin.com' });
 expectEvent(ev, 'social_click', { network: 'linkedin' });
 expectEvent(ev, 'social_click', { network: 'github' });
-expectEvent(ev, 'contact_click', { contact_method: 'email', cta_location: 'contact' });
-expectEvent(ev, 'copy_to_clipboard', { content_type: 'email' });
 for (const p of [25, 50, 75, 90]) expectEvent(ev, 'scroll_depth', { percent_scrolled: p, content_type: 'page' });
 expectEvent(ev, 'project_view', { project_name: 'Pool care store', project_status: 'next' });
 expectEvent(ev, 'project_view', { project_status: 'past' }, 'project_view (work history)');
@@ -236,20 +236,65 @@ await page.goto(`${BASE}/fractional/`);
 await reset(page);
 await page.click('#enquiry button[type="submit"]');
 ev = await events(page);
-for (const field of ['name', 'company', 'message'])
+for (const field of ['first_name', 'last_name', 'email', 'company', 'message'])
   expectEvent(ev, 'form_error', { form_id: 'fractional_enquiry', field_name: field, error_type: 'required' });
 await reset(page);
 // Typed values are distinctive so the privacy sweep below would catch them leaking.
-await page.fill('#f-name', 'Quokka Tester');
+await page.fill('#f-email', 'not-an-email');
+await page.click('#enquiry button[type="submit"]');
+ev = await events(page);
+expectEvent(ev, 'form_error', { form_id: 'fractional_enquiry', field_name: 'email', error_type: 'invalid_format' });
+expectEvent(ev, 'form_start', { form_id: 'fractional_enquiry' });
+await reset(page);
+await page.fill('#f-first', 'Quokka');
+await page.fill('#f-last', 'Tester');
+await page.fill('#f-email', EMAIL);
 await page.fill('#f-company', 'Zebracorp');
 await page.fill('#f-message', 'Wombat plans');
 await page.click('#enquiry button[type="submit"]');
-await page.waitForTimeout(200);
+await page.waitForSelector('#enquiry [data-sent]:not([hidden])');
 ev = await events(page);
-expectEvent(ev, 'form_start', { form_id: 'fractional_enquiry' });
 expectEvent(ev, 'form_submit', { form_id: 'fractional_enquiry' });
 expectEvent(ev, 'generate_lead', { lead_source: 'fractional_enquiry', form_id: 'fractional_enquiry' });
 check(!JSON.stringify(ALL).match(/Quokka|Zebracorp|Wombat/), 'nothing typed into the enquiry form is sent');
+{
+  const body = klaviyoEvents.at(-1);
+  const profile = body && body.data.attributes.profile.data.attributes;
+  const props = body && body.data.attributes.properties;
+  check(body && body.data.attributes.metric.data.attributes.name === 'Submitted Contact Form', 'enquiry goes to Klaviyo as a Submitted Contact Form event');
+  check(profile && profile.first_name === 'Quokka' && profile.last_name === 'Tester' && profile.organization === 'Zebracorp' && profile.email === EMAIL.toLowerCase(), 'enquiry profile: name, email, company');
+  check(props && props.form_id === 'fractional_enquiry' && props.message === 'Wombat plans' && props.timing && !('company_website' in props), 'enquiry properties: form, message, selects, no honeypot');
+}
+
+// The other contact forms share /contact-form.js (and Springspot Security its own build).
+for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/labs/', 'labs_contact', 'l'], ['/springspot/security/', 'security_contact', 'cf']]) {
+  console.log(`\n${path} (contact form)`);
+  await page.goto(`${BASE}${path}`);
+  await reset(page);
+  const form = `form[data-track-form="${id}"]`;
+  await page.click(`${form} button[type="submit"]`);
+  ev = await events(page);
+  for (const field of ['first_name', 'email', 'message'])
+    expectEvent(ev, 'form_error', { form_id: id, field_name: field, error_type: 'required' });
+  await reset(page);
+  const sent = klaviyoEvents.length;
+  await page.fill(`#${prefix}-first`, 'Quokka');
+  await page.fill(`#${prefix}-last`, 'Tester');
+  await page.fill(`#${prefix}-email`, EMAIL);
+  await page.fill(`#${prefix}-message`, 'Wombat plans');
+  await page.click(`${form} button[type="submit"]`);
+  await page.waitForSelector(`${form} [data-sent]:not([hidden])`);
+  ev = await events(page);
+  expectEvent(ev, 'form_start', { form_id: id });
+  expectEvent(ev, 'form_submit', { form_id: id });
+  expectEvent(ev, 'generate_lead', { lead_source: id, form_id: id });
+  const body = klaviyoEvents[sent];
+  check(
+    klaviyoEvents.length === sent + 1 && body.data.attributes.metric.data.attributes.name === 'Submitted Contact Form' && body.data.attributes.profile.data.attributes.first_name === 'Quokka' && body.data.attributes.properties.form_id === id,
+    `${id} sends one Submitted Contact Form event to Klaviyo`,
+  );
+}
+check(!JSON.stringify(ALL).match(/Quokka|Wombat/), 'nothing typed into a contact form is sent to analytics');
 
 console.log('\nblog post');
 const post = 'what-springspot-is';

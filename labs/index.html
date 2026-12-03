@@ -36,6 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-W64VTKTX');</script>
 <!-- End Google Tag Manager -->
 <script src="/analytics.js" defer></script>
+<script src="/contact-form.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://www.willvinton.com/labs/#webpage","url":"https://www.willvinton.com/labs/","name":"Springspot Labs · Will Vinton","description":"Springspot Labs is where Will Vinton and his kids build games, worlds, stories and characters together, using the same lean, AI-assisted tools behind Springspot AI.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","@id":"https://www.willvinton.com/#website","name":"Will Vinton","url":"https://www.willvinton.com/"},"author":{"@id":"https://www.willvinton.com/#person","@type":"Person","name":"Will Vinton","url":"https://www.willvinton.com/"},"image":"https://www.willvinton.com/labs/og-card.jpg","breadcrumb":{"@id":"https://www.willvinton.com/labs/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://www.willvinton.com/labs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Will Vinton","item":"https://www.willvinton.com/"},{"@type":"ListItem","position":2,"name":"Springspot Labs","item":"https://www.willvinton.com/labs/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,6 +162,33 @@ span.smark{display:inline-grid;place-items:center;border-radius:5px;background:v
 .rules li .icon{color:var(--play);margin-top:3px}
 .rules b{display:block;font-weight:600}
 .rules span{color:var(--muted);font-size:.93rem}
+
+/* contact (adults only) */
+.talk{background:var(--surface);border-top:1px solid var(--line)}
+.lform{padding:clamp(20px,3vw,30px);border-radius:22px;background:var(--bg);border:1px solid var(--line)}
+.lform-fields{display:grid;gap:16px}
+.lform-fields[hidden],.lform-sent[hidden],.lform-note[hidden],.lform-err[hidden]{display:none}
+.lform-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lform-field{display:grid;gap:6px;min-width:0}
+.lform-field label{font-weight:600;font-size:.92rem}
+.lform input,.lform textarea{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lform textarea{min-height:130px;resize:vertical}
+.lform input:focus-visible,.lform textarea:focus-visible{outline:2px solid var(--play);outline-offset:2px;border-color:var(--play)}
+.lform [aria-invalid="true"]{border-color:var(--t-chars)}
+.lform-err{color:var(--t-chars);font-size:.85rem;font-weight:600}
+.lform-hint{color:var(--muted);font-size:.85rem}
+.lform-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end}
+.lform-status{color:var(--muted);font-size:.9rem;margin-right:auto}
+.lform-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:0;border-radius:999px;background:var(--play);color:var(--on-ink);font:600 1rem/1 var(--body);cursor:pointer}
+.lform-btn .icon{width:18px;height:18px}
+.lform-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lform-btn[aria-busy="true"]{opacity:.7;cursor:progress}
+.lform-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lform-note,.lform-sent{padding:14px 16px;border-radius:14px;font-size:.95rem}
+.lform-note{border:1px solid var(--t-chars)}
+.lform-note a{color:var(--play)}
+.lform-sent{border:1px solid color-mix(in srgb,var(--live) 50%,transparent);background:color-mix(in srgb,var(--live) 10%,transparent)}
+@media (max-width:560px){.lform-row{grid-template-columns:1fr}}
 
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -311,6 +339,29 @@ footer a{color:var(--muted)}
         <li><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><div><b>A parent runs the accounts</b><span>Publishing, app stores, comments and anything with money go through me.</span></div></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-coin"/></svg><div><b>It can earn, but it's for fun first</b><span>If something takes off, it can become an app or pay for itself. If it doesn't, we still made something.</span></div></li>
       </ul>
+    </div>
+  </section>
+  <section class="talk" id="contact" aria-labelledby="contact-h">
+    <div class="wrap rules-grid">
+      <div>
+        <p class="label">05 · Get in touch</p>
+        <h2 class="h2" id="contact-h">For the grown-ups.</h2>
+        <p class="lede">Parents, teachers, collaborators and press: send a note and I'll reply within a few days. This form is for adults. Kids, ask a grown-up to write for you.</p>
+      </div>
+      <form class="lform" novalidate data-contact-form data-site="Springspot Labs" data-track-form="labs_contact" data-track-form-name="Springspot Labs contact" data-lead-source="labs_contact">
+        <div class="lform-fields" data-fields>
+          <div class="lform-row">
+            <div class="lform-field"><label for="l-first">First name</label><input id="l-first" name="first_name" autocomplete="given-name" data-required="Add your first name." aria-describedby="l-first-err"><p class="lform-err" id="l-first-err" data-error-for="first_name" hidden></p></div>
+            <div class="lform-field"><label for="l-last">Last name</label><input id="l-last" name="last_name" autocomplete="family-name" data-required="Add your last name." aria-describedby="l-last-err"><p class="lform-err" id="l-last-err" data-error-for="last_name" hidden></p></div>
+          </div>
+          <div class="lform-field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="email" data-required="Add your email address." aria-describedby="l-email-err"><p class="lform-err" id="l-email-err" data-error-for="email" hidden></p></div>
+          <div class="lform-field"><label for="l-message">Message</label><textarea id="l-message" name="message" rows="5" data-required="Add a line or two about what you'd like." aria-describedby="l-message-hint l-message-err"></textarea><p class="lform-hint" id="l-message-hint">Please leave out children's names, ages, schools and photos.</p><p class="lform-err" id="l-message-err" data-error-for="message" hidden></p></div>
+          <div class="lform-hp" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off" data-honeypot></label></div>
+          <div class="lform-foot"><p class="lform-status" role="status" data-status></p><button class="lform-btn" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <div class="lform-note" role="alert" tabindex="-1" data-failed hidden><p><b>That didn't send.</b> Please try again in a moment, or reach me through <a href="/#contact">willvinton.com</a>.</p></div>
+        </div>
+        <div class="lform-sent" tabindex="-1" data-sent hidden><p><b>Thanks, message received.</b> I'll get back to you soon.</p></div>
+      </form>
     </div>
   </section>
 </main>
