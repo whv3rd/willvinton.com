@@ -58,11 +58,11 @@ Most things need one attribute or none.
 | `social_click` | network (`linkedin`, `github`, …), link_url, cta_location | A social profile link is clicked; also sends `click` | Contact, work section |
 | `contact_click` | contact_method (`email`, `phone`), cta_location | A `mailto:`/`tel:` link is clicked. The address is never sent | Any `mailto:` link (the contact sections now use forms) |
 | `copy_to_clipboard` | content_type (`email`), ui_action (`copied`/`selected`), ui_location | The Copy button worked, or fell back to selecting the text | Not used at the moment (the homepage's copy-email button became a form) |
-| `form_start` | form_id, form_name | First answer or keystroke in a form | Score, Stack gate, contact forms |
-| `form_submit` | form_id, form_name | The submit succeeded (for a contact form: Klaviyo accepted the message) | Score, Stack gate, contact forms |
-| `form_error` | form_id, form_name, field_name, error_type (`required`, `invalid_format`, `submit_failed`), step_number | Validation failed or the send failed. The field name is sent, never the value | Score, Stack gate, contact forms |
-| `form_abandon` | form_id, form_name, field_name (last field touched) | The page is left after `form_start` without a `form_submit` | Score, Stack gate, contact forms |
-| `generate_lead` | lead_source (`springspot_score`, `stack_breakdown`, and the contact forms: `home_contact`, `fractional_enquiry`, `labs_contact`, `security_contact`), form_id | Klaviyo accepted the email or the contact form | Score, Stack gate, contact forms |
+| `form_start` | form_id, form_name | First answer or keystroke in a form | Score, Stack gate, contact forms, newsletter forms |
+| `form_submit` | form_id, form_name | The submit succeeded (for a contact form: Klaviyo accepted the message) | Score, Stack gate, contact forms, newsletter forms |
+| `form_error` | form_id, form_name, field_name, error_type (`required`, `invalid_format`, `submit_failed`), step_number | Validation failed or the send failed. The field name is sent, never the value | Score, Stack gate, contact forms, newsletter forms |
+| `form_abandon` | form_id, form_name, field_name (last field touched) | The page is left after `form_start` without a `form_submit` | Score, Stack gate, contact forms, newsletter forms |
+| `generate_lead` | lead_source (`springspot_score`, `stack_breakdown`, the contact forms: `home_contact`, `fractional_enquiry`, `labs_contact`, `security_contact`; and the newsletter forms: `newsletter_home`, `newsletter_blog`, `newsletter_post`), form_id | Klaviyo accepted the email or the contact form | Score, Stack gate, contact forms, newsletter forms |
 | `resume_download` | file_name, file_extension, link_url | A resume file link is clicked | Ready; no resume on the site yet |
 | `file_download` | file_name, file_extension, link_url | Any other file link is clicked | Ready; no files yet |
 | `project_view` | project_name, project_status | A project card is half on screen, or a work-history job is shown or opened (once each) | Now building, Work |

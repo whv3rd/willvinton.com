@@ -93,8 +93,10 @@ await context.addInitScript(RECORDER);
 await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
 // Klaviyo: accept the subscription without sending anything.
 const klaviyoEvents = []; // bodies sent to Klaviyo's client events endpoint (contact forms)
+const klaviyoSubs = []; // bodies sent to Klaviyo's client subscriptions endpoint (signups)
 await context.route('https://a.klaviyo.com/**', (r) => {
   if (r.request().url().includes('/client/events')) klaviyoEvents.push(r.request().postDataJSON());
+  if (r.request().url().includes('/client/subscriptions')) klaviyoSubs.push(r.request().postDataJSON());
   return r.fulfill({ status: 202, body: '' });
 });
 await context.route('https://static.klaviyo.com/**', (r) =>
@@ -295,6 +297,36 @@ for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/labs/', 'labs_c
   );
 }
 check(!JSON.stringify(ALL).match(/Quokka|Wombat/), 'nothing typed into a contact form is sent to analytics');
+
+// Newsletter signups (Springspot home, blog index, end of every post).
+for (const [path, where] of [['/springspot/', 'home'], ['/springspot/blog/', 'blog'], ['/springspot/blog/what-springspot-is/', 'post']]) {
+  const id = `newsletter_${where}`;
+  console.log(`\n${path} (newsletter)`);
+  await page.goto(`${BASE}${path}`);
+  await reset(page);
+  const form = page.locator(`form[data-newsletter="${where}"]`);
+  await form.locator('[data-submit]').click();
+  await form.locator('input[name="email"]').fill('not-an-email');
+  await form.locator('[data-submit]').click();
+  const sent = klaviyoSubs.length;
+  await form.locator('input[name="first_name"]').fill('Numbat');
+  await form.locator('input[name="email"]').fill(EMAIL);
+  await form.locator('[data-submit]').click();
+  await form.locator('[data-sent]').waitFor({ state: 'visible' });
+  ev = await events(page);
+  expectEvent(ev, 'form_error', { form_id: id, field_name: 'email', error_type: 'required' });
+  expectEvent(ev, 'form_error', { form_id: id, field_name: 'email', error_type: 'invalid_format' });
+  expectEvent(ev, 'form_start', { form_id: id });
+  expectEvent(ev, 'form_submit', { form_id: id });
+  expectEvent(ev, 'generate_lead', { lead_source: id, form_id: id });
+  const body = klaviyoSubs[sent];
+  const attrs = body && body.data.attributes;
+  check(
+    klaviyoSubs.length === sent + 1 && attrs.custom_source === `springspot - newsletter ${where}` && attrs.profile.data.attributes.first_name === 'Numbat' && attrs.profile.data.attributes.email === EMAIL.toLowerCase() && attrs.profile.data.attributes.properties.signup_location === where,
+    `${id} subscribes once, with its source, first name and email`,
+  );
+}
+check(!JSON.stringify(ALL).match(/Numbat/), 'nothing typed into a newsletter form is sent to analytics');
 
 console.log('\nblog post');
 const post = 'what-springspot-is';
