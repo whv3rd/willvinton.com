@@ -13,7 +13,7 @@ GA4 event tracking for willvinton.com, Springspot (`/springspot/`) and Springspo
    - The deploy adds it to every Springspot page (`.github/scripts/inject-gtm.mjs`).
    - It defines `wvTrack(event, params)`, listens for clicks, form activity and scrolling, and pushes `{ event, wv: { ...params } }` to `window.dataLayer`.
 2. **GTM** forwards those events to GA4 with the tag **GA4 - wvTrack events**, imported from `gtm/ga4-events.json`. Regenerate that file with `node scripts/build-gtm-import.mjs` whenever an event or parameter is added.
-3. **Springspot's own scripts** (the Score, the Stack gate) call `track()` from `src/lib/analytics.ts` in whv3rd/Springboard. It forwards to `window.wvTrack` and does nothing if the helper isn't there, for example in `astro dev`.
+3. **Springspot's own scripts** (the Score, the Stack gate) call `track()` from `src/lib/analytics.ts` in whv3rd/Springspot. It forwards to `window.wvTrack` and does nothing if the helper isn't there, for example in `astro dev`.
 
 The helper never breaks the page: every call is wrapped in `try`/`catch`. If GTM is blocked, the events sit in an unused array.
 
