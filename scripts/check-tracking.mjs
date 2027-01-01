@@ -268,8 +268,8 @@ check(!JSON.stringify(ALL).match(/Quokka|Zebracorp|Wombat/), 'nothing typed into
   check(props && props.form_id === 'fractional_enquiry' && props.message === 'Wombat plans' && props.timing && !('company_website' in props), 'enquiry properties: form, message, selects, no honeypot');
 }
 
-// The other contact forms share /contact-form.js (and Springspot Security its own build).
-for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/advisory/', 'advisory_enquiry', 'f'], ['/labs/', 'labs_contact', 'l'], ['/springspot/security/', 'security_contact', 'cf']]) {
+// The other contact forms share /contact-form.js.
+for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/advisory/', 'advisory_enquiry', 'f'], ['/labs/', 'labs_contact', 'l']]) {
   console.log(`\n${path} (contact form)`);
   await page.goto(`${BASE}${path}`);
   await reset(page);

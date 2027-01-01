@@ -47,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    a bento of results, a slim band, the Springspot family, a collapsible work list and a centered close. */
 :root{
   --bg:#0B0D0C; --surface:#131715; --surface-2:#181D1B; --ink:#EEF1EE; --muted:#8E9893; --line:#242A27;
-  --accent:#9AABFF; --accent-soft:#1A2147; --live:#5BD69A; --next:#F0B45A; --on-ink:#0B0D0C;
+  --accent:#9AABFF; --accent-soft:#1A2147; --live:#5BD69A; --next:#F0B45A; --seo:#F08FB4; --on-ink:#0B0D0C;
   --glow:154,171,255; --grain:.05; color-scheme:dark;
   --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --body:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -56,11 +56,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
   --bg:#F2F4F1; --surface:#FFFFFF; --surface-2:#F7F8F6; --ink:#141C1A; --muted:#56625E; --line:#D6DCD8;
-  --accent:#2340D8; --accent-soft:#E3E8FC; --live:#137A4B; --next:#9A5B00; --on-ink:#F2F4F1;
+  --accent:#2340D8; --accent-soft:#E3E8FC; --live:#137A4B; --next:#9A5B00; --seo:#A92C5E; --on-ink:#F2F4F1;
   --glow:35,64,216; --grain:.035; color-scheme:light}}
 :root[data-theme="light"]{
   --bg:#F2F4F1; --surface:#FFFFFF; --surface-2:#F7F8F6; --ink:#141C1A; --muted:#56625E; --line:#D6DCD8;
-  --accent:#2340D8; --accent-soft:#E3E8FC; --live:#137A4B; --next:#9A5B00; --on-ink:#F2F4F1;
+  --accent:#2340D8; --accent-soft:#E3E8FC; --live:#137A4B; --next:#9A5B00; --seo:#A92C5E; --on-ink:#F2F4F1;
   --glow:35,64,216; --grain:.035; color-scheme:light}
 
 *{box-sizing:border-box}
@@ -232,12 +232,12 @@ span.smark{display:inline-grid;place-items:center;border-radius:5px;background:v
 .family-head h3{display:flex;align-items:center;gap:12px;font:800 clamp(1.6rem,3vw,2.1rem)/1.05 var(--display);letter-spacing:-.03em}
 .family-head h3 .smark{width:30px;height:30px;color:var(--ink)}
 .family-head p{color:var(--muted);max-width:34rem}
-.fam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.fam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
 .fam{--c:var(--accent);position:relative;display:flex;flex-direction:column;gap:14px;height:100%;padding:clamp(24px,2.6vw,32px);border-radius:24px;min-width:0;
   border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--c) 13%,var(--surface)),var(--surface) 68%);
   color:inherit;text-decoration:none;transition:border-color .25s,transform .25s}
 .fam:hover{border-color:var(--c);transform:translateY(-3px)}
-.fam.ai{--c:var(--accent)} .fam.sec{--c:var(--live)} .fam.labs{--c:var(--next)}
+.fam.ai{--c:var(--accent)} .fam.sec{--c:var(--live)} .fam.seo{--c:var(--seo)} .fam.labs{--c:var(--next)}
 .fam .ibox{background:color-mix(in srgb,var(--c) 14%,var(--bg));border-color:color-mix(in srgb,var(--c) 40%,transparent);color:var(--c)}
 .fam .kind{font:500 .7rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .fam h4{font:800 clamp(1.7rem,2.6vw,2.15rem)/1.02 var(--display);letter-spacing:-.035em}
@@ -902,7 +902,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="family" id="springspot">
         <div class="family-head">
           <h3><svg class="smark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 22h16M11 22l5-12 5 12" stroke="var(--bg)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>The Springspot family</h3>
-          <p>One idea, three ways: a small team with the right systems and AI can do what used to take a department. Each one is its own site.</p>
+          <p>One idea, and what it touches: a small team with the right systems and AI can do what used to take a department. Each one is its own site.</p>
         </div>
         <ul class="fam-grid">
           <li><a class="fam ai" href="/springspot/" data-track-project="Springspot AI" data-track-project-status="current">
@@ -915,11 +915,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           </a></li>
           <li><a class="fam sec" href="/springspot/security/" data-track-project="Springspot Security" data-track-project-status="current">
             <span class="ibox"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><ellipse cx="16" cy="26" rx="11" ry="4"/><ellipse cx="16" cy="26" rx="4.5" ry="1.6"/><path d="M16 25 10.5 22 21.5 18.5 10.5 15 21.5 11.5 10.5 8 21.5 4.5 16 3"/></svg></span>
-            <span class="kind">Security consulting</span>
+            <span class="kind">Security</span>
             <h4>Springspot Security</h4>
-            <p>Security reviews for businesses without a security team: who can get into what, which vendors are the weak link, and a plan for the day something goes wrong.</p>
-            <span class="tags"><span>Reviews</span><span>Access</span><span>Vendor risk</span><span>Incidents</span></span>
+            <p>What connecting AI to a store changes about security, and what to lock down first when you have no security team.</p>
+            <span class="tags"><span>Access</span><span>Vendor risk</span><span>AI agents</span></span>
             <span class="foot"><span class="path">/springspot/security</span><span class="go">Visit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </a></li>
+          <li><a class="fam seo" href="/springspot/seo/" data-track-project="Springspot SEO" data-track-project-status="current">
+            <span class="ibox"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
+            <span class="kind">Search and AI</span>
+            <h4>Springspot SEO</h4>
+            <p>What AI is really changing about how people find products, what still works, and whose advice to question.</p>
+            <span class="tags"><span>AI search</span><span>Product data</span><span>Sources</span></span>
+            <span class="foot"><span class="path">/springspot/seo</span><span class="go">Visit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </a></li>
           <li><a class="fam labs" href="/labs/" data-track-project="Springspot Labs" data-track-project-status="current">
             <span class="ibox"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>

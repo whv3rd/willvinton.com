@@ -5,7 +5,6 @@
  * one Springspot uses), through the browser-safe Create Client Event endpoint with the
  * PUBLIC site key. That creates or updates the person's profile (email, name), never
  * changes their marketing consent, and triggers the Klaviyo flow that emails Will.
- * Springspot Security sends the same event from its own build (src/lib/klaviyo.ts).
  *
  * Markup:
  *   <form data-contact-form data-site="willvinton.com" data-track-form="home_contact"
