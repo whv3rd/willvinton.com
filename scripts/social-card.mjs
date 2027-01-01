@@ -45,7 +45,7 @@ p b{color:#EEF1EE}
   <p>I build and run online businesses, from a self-funded startup to <b>hundreds of millions a year</b> in digital revenue.</p>
   <p class="foot">willvinton.com</p>
 </div>
-<div class="pic"><img src="data:image/jpeg;base64,${headshot}" alt=""><div class="badge"><strong>$1.5B+</strong><span>revenue growth delivered</span></div></div>
+<div class="pic"><img src="data:image/jpeg;base64,${headshot}" alt=""><div class="badge"><strong>$1.5B+</strong><span>in new ecommerce revenue</span></div></div>
 </body></html>`;
 
 const fractionalHtml = `<!doctype html><html><head><meta charset="utf-8">
@@ -74,7 +74,7 @@ h1.long{font-size:74px;line-height:.98;letter-spacing:-.035em}
   <p>Senior digital leadership, part-time: strategy, platforms, teams, data and AI.</p>
   <p class="foot">willvinton.com/fractional</p>
 </div>
-<div class="pic"><img src="data:image/jpeg;base64,${headshot}" alt=""><div class="badge"><strong>$1.5B+</strong><span>revenue growth delivered</span></div></div>
+<div class="pic"><img src="data:image/jpeg;base64,${headshot}" alt=""><div class="badge"><strong>$1.5B+</strong><span>in new ecommerce revenue</span></div></div>
 </body></html>`;
 
 const advisoryHtml = `<!doctype html><html><head><meta charset="utf-8">
