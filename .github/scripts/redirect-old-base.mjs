@@ -34,6 +34,10 @@ const page = (target) => `<!doctype html>
 const MOVED = {
   // "What is Springspot?" was /springspot/springspot/ (and /springboard/springboard/).
   'springspot/index.html': 'what-is-springspot/index.html',
+  // Springspot stopped having offerings (January 2027).
+  'startup/index.html': 'about/index.html',
+  'pricing/index.html': 'path/index.html',
+  'blog/springspot-startup-and-advisory/index.html': 'blog/springspot-is-not-a-service/index.html',
 };
 
 const files = (await readdir(join(siteDir, newBase), { recursive: true }))

@@ -52,11 +52,11 @@ Run this after the code is deployed and the GTM import is in **Preview**, or aft
 | 25 | Answer the first question | `score_start` and `form_start` (form_id = score) |
 | 26 | Finish steps 1–5 | `score_step` with step_number 1–5 and step_name = checkpoint name |
 | 27 | Enter an invalid email, then a real one | `form_error` (invalid_format), then `score_step` 6 (email), `form_submit`, `generate_lead` (lead_source = springspot_score) and `score_complete` (score_total, score_level, weakest_checkpoint). No email anywhere. |
-| 28 | On the result, click the next-step link, **See Path pricing** and **Retake the Score** | `score_cta_click` ×3: cta_location = score_result, with score_level |
+| 28 | On the result, click the next-step link, **See the Path** and **Retake the Score** | `score_cta_click` ×3: cta_location = score_result, with score_level |
 | 29 | Start the Score again, answer one question, then click another page | `form_abandon`: form_id = score, field_name = the question's field |
 | 30 | Open any blog post and scroll to the end of the article | `scroll_depth` 25/50/75/90 with content_type = blog_post, post_title and post_slug, then `read_complete` |
 | 31 | Open a free Path guide (e.g. /springspot/path/ai-design/overview/) and scroll to the end | Same as 30, with content_type = path_guide and post_slug = track/part |
-| 32 | On a paid Path part, click **See Path pricing** | `cta_click`: cta_location = paywall |
+| 32 | On a Path part that isn't out yet, click **See what's open** | `cta_click`: cta_location = paywall |
 
 ## Afterwards
 

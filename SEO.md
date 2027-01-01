@@ -16,11 +16,14 @@ Both sites deploy as one GitHub Pages site from this repo (`.github/workflows/de
 | `/404.html` | Served for any missing address on the site (noindex) | `404.html` here |
 | `/og-card.jpg` | The homepage's share image | `scripts/social-card.mjs` |
 | `/fractional/og-card.jpg` | The fractional leadership page's share image | `scripts/social-card.mjs` |
+| `/advisory/og-card.jpg` | The advisory page's share image | `scripts/social-card.mjs` |
 | `/labs/og-card.jpg` | The Labs share image, also the default for Labs projects | `scripts/social-card.mjs` |
 
 **Homepage (`index.html`):** title, description, canonical, robots, Open Graph and Twitter card tags with `og-card.jpg`, `rel="me"` links, the blog's feed, and a JSON-LD graph of `WebSite`, `ProfilePage` and `Person` (`@id` `https://www.willvinton.com/#person`, with `sameAs` to LinkedIn, GitHub and the Springspot author page). Keep `willvinton.html` in step: it's the same page without the document wrapper, the canonical or the GTM noscript.
 
 **Fractional leadership (`/fractional/`):** the service page for fractional CDO / VP / Director of Ecommerce work. Its JSON-LD is `WebPage`, `BreadcrumbList`, `Person`, `ProfessionalService` (with the four engagement models as an `OfferCatalog`) and `FAQPage`, built from the visible FAQ, so edit both together. The homepage links to it from the nav and the contact section, and its `Person` node points at the service with `makesOffer`. The enquiry form writes an email in the visitor's mail app (there's no server); see `TRACKING.md` for its events.
+
+**Advisory (`/advisory/`):** the page for founder-led brands that want an advisor, for cash, equity or a mix. It's the homepage's main call to action. One job each: **Advisory** is guidance, **Fractional** is part-time leadership, and **Springspot** is the idea, with nothing for sale. Its JSON-LD is `WebPage`, `BreadcrumbList`, `Person`, `Service` and `FAQPage`, built from the visible FAQ, so edit both together.
 
 **Springspot Labs (`/labs/`):** the same share tags and a JSON-LD `CollectionPage` + `BreadcrumbList`, attributed to the homepage's Person. The project template (`labs/_template/`) carries them too, with placeholders, and stays `noindex` until a project is ready (see `labs/README.md`). Any new page on this repo needs these tags, or the deploy check fails.
 
@@ -58,7 +61,6 @@ What was wrong before this work, and what changed.
 
 **Still worth doing (content, not code):**
 - Three post titles run past ~60 characters and will be cut off in results (the deploy check warns about these). Fine to leave, but front-load the keyword.
-- The homepage says "seventeen years"; the Springspot author bio says "about 18". Pick one so the two read as the same person.
 - Link between posts in the body copy where it's natural; related posts help, but in-text links help more.
 - When springspot.ai goes live, GitHub Pages can't send real 301 redirects. Put the new domain behind something that can (Cloudflare redirect rules), add it to `PRODUCTION_HOSTS` in Springspot, and use Search Console's Change of Address tool.
 
