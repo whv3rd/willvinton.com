@@ -208,7 +208,7 @@ await page.click('[data-next]');
 await page.waitForSelector('[data-result]:not([hidden])');
 await blockNavigation(page);
 await page.click('[data-result] [data-next-step]:not([hidden]) a');
-await page.click('[data-result] a[href$="/pricing/"]');
+await page.click('[data-result] .result__upsell a[href$="/path/"]');
 await page.click('[data-retake]');
 ev = await events(page);
 expectEvent(ev, 'form_error', { form_id: 'score', field_name: 'checkpoint_answers', error_type: 'required', step_number: 1 });
