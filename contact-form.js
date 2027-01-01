@@ -1,6 +1,6 @@
 /* Contact forms → Klaviyo.
  *
- * Every contact form on willvinton.com (home, /fractional/, /labs/) loads this. Each send
+ * Every contact form on willvinton.com (home, /advisory/, /fractional/, /labs/) loads this. Each send
  * records a "Submitted Contact Form" event in Klaviyo (account "Springspot AI", the same
  * one Springspot uses), through the browser-safe Create Client Event endpoint with the
  * PUBLIC site key. That creates or updates the person's profile (email, name), never

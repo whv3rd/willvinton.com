@@ -117,7 +117,7 @@ await page.click('.site.on');
 await page.click('.sections a[href="#results"]');
 await page.click('.sections a.btn');
 await page.click('.hero a[href="#contact"]');
-await page.click('.hero a[href="#curve"]');
+await page.click('.hero a[href="/advisory/"]');
 await page.click('.pl-btn.next');
 await page.click('.pl-btn.prev');
 await page.click('a.site[href="/springspot/"]');
@@ -145,7 +145,7 @@ expectEvent(ev, 'nav_click', { link_text: 'Results', nav_type: 'primary' });
 expectEvent(ev, 'nav_click', { link_text: 'Springspot AI', nav_type: 'site_tabs' });
 expectEvent(ev, 'cta_click', { cta_label: 'Say hello', cta_location: 'header' });
 expectEvent(ev, 'cta_click', { cta_label: 'Get in touch', cta_location: 'hero' });
-expectEvent(ev, 'cta_click', { cta_label: 'See the curve', cta_location: 'hero' });
+expectEvent(ev, 'cta_click', { cta_label: 'Work with me as an advisor', cta_location: 'hero' });
 check(!find(ev, 'nav_click', { link_text: 'Say hello' }), 'no nav_click for the tagged Say hello button');
 expectEvent(ev, 'carousel_nav', { ui_action: 'next', ui_location: 'what_i_do' });
 expectEvent(ev, 'project_click', { project_name: 'Springspot AI', project_status: 'current' });
@@ -269,7 +269,7 @@ check(!JSON.stringify(ALL).match(/Quokka|Zebracorp|Wombat/), 'nothing typed into
 }
 
 // The other contact forms share /contact-form.js (and Springspot Security its own build).
-for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/labs/', 'labs_contact', 'l'], ['/springspot/security/', 'security_contact', 'cf']]) {
+for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/advisory/', 'advisory_enquiry', 'f'], ['/labs/', 'labs_contact', 'l'], ['/springspot/security/', 'security_contact', 'cf']]) {
   console.log(`\n${path} (contact form)`);
   await page.goto(`${BASE}${path}`);
   await reset(page);
@@ -283,6 +283,7 @@ for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/labs/', 'labs_c
   await page.fill(`#${prefix}-first`, 'Quokka');
   await page.fill(`#${prefix}-last`, 'Tester');
   await page.fill(`#${prefix}-email`, EMAIL);
+  if (id === 'advisory_enquiry') await page.fill('#f-company', 'Zebracorp');
   await page.fill(`#${prefix}-message`, 'Wombat plans');
   await page.click(`${form} button[type="submit"]`);
   await page.waitForSelector(`${form} [data-sent]:not([hidden])`);
@@ -296,7 +297,7 @@ for (const [path, id, prefix] of [['/', 'home_contact', 'c'], ['/labs/', 'labs_c
     `${id} sends one Submitted Contact Form event to Klaviyo`,
   );
 }
-check(!JSON.stringify(ALL).match(/Quokka|Wombat/), 'nothing typed into a contact form is sent to analytics');
+check(!JSON.stringify(ALL).match(/Quokka|Zebracorp|Wombat/), 'nothing typed into a contact form is sent to analytics');
 
 // Newsletter signups (Springspot home, blog index, end of every post).
 for (const [path, where] of [['/springspot/', 'home'], ['/springspot/blog/', 'blog'], ['/springspot/blog/what-springspot-is/', 'post']]) {
